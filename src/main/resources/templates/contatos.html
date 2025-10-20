@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de contatos</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+    <h2>Criar Contato</h2>
+    <form action="/contatos/criarcontato" method="post">
+        <input type="text" name="name" placeholder="nome do contato">
+        <input type="text" name="email" placeholder="escreva o email">
+        <input type="text" name="number" placeholder="digite o telefone">
+        <button type="submit">Add contato</button>
+    </form>
+    <h2>Meus Contatos</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr th:each="contato : ${contatos}">
+                    <td th:text="${contato.name}"></td>
+                    <td th:text="${contato.email}"></td>
+                    <td th:text="${contato.number}"></td>
+                    <td>
+                        <a th:href="@{/contatos/editar/{id}(id=${contato.id})}">
+                            <button type="button">Editar</button>
+                        </a>
+                        <form th:action="@{/contatos/deletar/{id}(id=${contato.id})}"
+                        method="post"
+                        style="display:inline;">
+                            <button type="submit" onclick="return confirm('Tem certeza que deseja cancelar este contato')">
+                                Deletar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${#lists.isEmpty(contatos)}">nenhum contato cadastrado ainda</p>
+
+</body>
+</html>

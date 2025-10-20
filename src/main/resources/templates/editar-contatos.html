@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar contatos</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+<h2>Editar Contato</h2>
+
+<form action="/contatos/atualizar" method="post">
+    <!-- Campo hidden com o ID (importante!) -->
+    <input type="hidden" name="id" th:value="${contato.id}">
+
+    <label>Nome:</label><br>
+    <input type="text" name="name" th:value="${contato.name}" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" th:value="${contato.email}" required><br><br>
+
+    <label>Telefone:</label><br>
+    <input type="text" name="number" th:value="${contato.number}" required><br><br>
+
+    <button type="submit">Salvar Alterações</button>
+    <a href="/contatos">
+        <button type="button">Cancelar</button>
+    </a>
+</form>
+</body>
+</html>

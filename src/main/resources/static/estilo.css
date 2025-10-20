@@ -1,0 +1,89 @@
+/* src/main/resources/static/css/estilo.css */
+
+/* ------------------------------------------- */
+/* 1. ESTILOS GERAIS PARA O CORPO DA PÁGINA */
+/* ------------------------------------------- */
+body {
+    /* Define uma fonte mais agradável */
+    font-family: Arial, sans-serif;
+    /* Cor de fundo suave para o corpo */
+    background-color: #f4f4f9;
+    /* Centraliza o conteúdo principal horizontalmente */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Adiciona um espaçamento no topo */
+    padding-top: 20px;
+}
+
+/* ------------------------------------------- */
+/* 2. ESTILOS PARA ELEMENTOS DE CONTEÚDO */
+/* ------------------------------------------- */
+h2 {
+    color: #333; /* Cor escura para os títulos */
+    border-bottom: 2px solid #5cb85c; /* Linha de destaque verde */
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+/* ------------------------------------------- */
+/* 3. ESTILO DA TABELA */
+/* ------------------------------------------- */
+table {
+    width: 80%; /* Tabela ocupa 80% da largura do contêiner flex */
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    background-color: #fff;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+thead tr {
+    background-color: #5cb85c; /* Cor de cabeçalho verde */
+    color: white;
+}
+
+/* ------------------------------------------- */
+/* 4. ESTILO DOS BOTÕES */
+/* ------------------------------------------- */
+button[type="submit"], button[type="button"] {
+    padding: 8px 15px;
+    margin: 5px 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Botão de Adicionar/Salvar */
+button[type="submit"] {
+    background-color: #5cb85c; /* Verde */
+    color: white;
+}
+button[type="submit"]:hover {
+    background-color: #4cae4c;
+}
+
+/* Botão de Deletar */
+form button[type="submit"] { /* Especificamente o botão dentro de um formulário de deletar */
+    background-color: #d9534f; /* Vermelho */
+    color: white;
+}
+form button[type="submit"]:hover {
+    background-color: #c9302c;
+}
+
+/* Botão de Editar e Cancelar */
+a button[type="button"] {
+    background-color: #0d6efd; /* Azul */
+    color: white;
+}
+a button[type="button"]:hover {
+    background-color: #0b5ed7;
+}
